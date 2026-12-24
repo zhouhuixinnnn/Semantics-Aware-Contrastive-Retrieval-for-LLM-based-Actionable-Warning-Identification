@@ -1,0 +1,11 @@
+# common
+.vscode/
+venv/
+
+*.pt
+*.npy
+*.bin
+*.pkl
+__pycache__/
+# ide
+.idea/

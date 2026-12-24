@@ -1,0 +1,70 @@
+{
+  "data": {
+    "data_size": 649,
+    "data_train_augmented_size": 1999,
+    "original_data_path": "data/raw/unique_warnings.json",
+    "train": "data/processed/train.json",
+    "dev": "data/processed/dev.json",
+    "test": "data/processed/test.json",
+    "train_transform": "augmentation/train_transform/train_transform.json",
+    "dev_transform": "augmentation/dev_transform/dev_transform.json",
+    "train_augmented_slice": "augmentation/train_transform/train_augmented_slice.json",
+    "dev_augmented_slice": "augmentation/dev_transform/dev_augmented_slice.json",
+    "train_augmented": "data/augmented/train.json",
+    "dev_augmented": "data/augmented/dev.json"
+  },
+  "split": {
+    "train_size": 454,
+    "dev_size": 65
+  },
+  "training": {
+    "batch_size": 8,
+    "epochs": 10,
+    "learning_rate": 0.001,
+    "temperature": 0.1,
+    "model_output": "contrastive_learning/graphcodebert_encoder/graphcodebert_encoder.pt",
+    "checkpoint_dir": "contrastive_learning/checkpoints/",
+    "best_model": "contrastive_learning/graphcodebert_encoder/best_model.pt"
+  },
+  "embedding": {
+    "embedding_model": "microsoft/graphcodebert-base",
+    "batch_size": 16,
+    "pool": "data/compressed/train_original.json",
+    "embedding_emb_path": "embedding/train_embeddings/train_embeddings.npy",
+    "embedding_meta_path": "embedding/train_embeddings/train_meta.json",
+    "train": "data/compressed/train.json"
+  },
+  "retrieval": {
+    "encoder_checkpoint": "contrastive_learning/graphcodebert_encoder/best_model.pt",
+    "tp_index_path": "retrieval/faiss_index/tp_index.faiss",
+    "fp_index_path": "retrieval/faiss_index/fp_index.faiss",
+    "tp_meta_path": "retrieval/faiss_index/tp_meta.json",
+    "fp_meta_path": "retrieval/faiss_index/fp_meta.json"
+  },
+  "rag": {
+    "api_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "api_key": "YOUR_DASHSCOPE_API_KEY",
+    "model": "deepseek-v4-flash-0731",
+    "extra_body": {
+      "enable_thinking": false
+    },
+    "max_tokens": 512,
+    "top_p": 0.1,
+    "temperature": 0.1,
+    "max_retries": 15,
+    "output_path": "outputs/results.json",
+    "output_dir": "outputs/"
+  },
+  "pipeline": {
+    "method": "cl_rag",
+    "output_dir": "outputs/",
+    "top_k": 3,
+    "test": "data/compressed/test.json",
+    "train": "data/compressed/train.json"
+  },
+  "evaluation": {
+    "ground_truth": "data/processed/test.json",
+    "merged_output_dir": "evaluation/merged_outputs/",
+    "evaluation_result": "evaluation/evaluation_results.json"
+  }
+}
